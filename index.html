@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhago Game + Train</title>
+<style>
+body{font-family:Arial;text-align:center;background:#111;color:white;margin:0}
+h1{color:yellow;margin:5px}
+#game{width:100%;max-width:400px;height:350px;background:skyblue;margin:10px auto;position:relative;overflow:hidden;border:3px solid yellow}
+#player{width:40px;height:40px;position:absolute;bottom:0;left:30px;font-size:35px}
+#enemy{position:absolute;bottom:0;right:0;font-size:40px}
+#ground{height:10px;background:green}
+button{padding:12px 25px;font-size:20px;background:yellow;border:none;border-radius:10px}
+</style>
+</head>
+<body>
+<h1>🏃 BHAGO GAME + 🚂 TRAIN</h1>
+<h2>Score: <span id="score">0</span> | 🏆 Record: <span id="best">0</span></h2>
+<div id="game"><div id="player">🏃</div><div id="enemy">🌵</div></div>
+<div id="ground"></div>
+<p>Tap karke JUMP karo! Train se bach ke!</p>
+<button onclick="startGame()">▶ START</button>
+<script>
+let p=document.getElementById("player"),e=document.getElementById("enemy"),s=document.getElementById("score"),b=document.getElementById("best");
+let score=0,jumping=false,playing=false,speed=5;
+let best=localStorage.getItem("best")||0; b.innerText=best;
+document.getElementById("game").onclick=function(){if(playing && !jumping){jumping=true;let up=0;let j=setInterval(function(){if(up>=110){clearInterval(j);let d=setInterval(function(){
